@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        color: #fff;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    /* الكادر */
+    .card {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 25px;
+        padding: 40px;
+        max-width: 650px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        backdrop-filter: blur(6px);
+        z-index: 2;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 2.6em;
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    /* رسائل الحب */
+    #text {
+        font-size: 2.4em; /* أكبر حجم */
+        line-height: 2.4; /* ليكون أسهل للقراءة */
+        min-height: 150px;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        color: #ff0000; /* أحمر ساطع */
+        font-weight: bold;
+        text-shadow: 0 0 5px #ff4444, 0 0 10px #ff8888; /* توهج بسيط للأحمر فقط */
+    }
+
+    .heart {
+        font-size: 2.8em;
+        margin-top: 30px;
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+
+    #age {
+        font-size: 1.5em;
+        color: #00ff7f;
+        margin-top: 15px;
+        display: block;
+    }
+
+    /* العنوان الكبير الأحمر فوق الكادر */
+    #bigTitle {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 4em;
+        font-weight: bold;
+        color: red;
+        text-shadow: 0 0 10px #ff0000, 0 0 20px #ff4444, 0 0 30px #ff8888;
+        z-index: 3;
+    }
+
+    /* سقوط الإيموجيات العادية */
+    .emoji {
+        position: absolute;
+        top: -50px;
+        opacity: 0.8;
+        animation-name: fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-50px) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+</style>
+</head>
+<body>
+
+<!-- العنوان الكبير الأحمر -->
+<div id="bigTitle">HAPPY BIRTHDAY 🥳</div>
+
+<!-- موسيقى رومانسية -->
+<audio id="music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c6cda6c33.mp3?filename=romantic-love-12672.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Yasmouna My Love 💞💞</h1>
+    <div id="text"></div>
+    <div class="heart">❤️</div>
+    <span id="age">+16 💚</span>
+</div>
+
+<script>
+    // رسائل الحب
+    const messages = [
+        "Your presence in my life makes every day more beautiful than the one before, my Yasmouna.",
+        "I feel like the richest person in the world when I see you smile.",
+        "I don’t look for happiness anywhere else, because I found it in your eyes.",
+        "You are the person who makes me feel at home, even when we are anywhere in the world.",
+        "If I had to choose between breathing and loving you, I would use my last breath to say… I love you."
+    ];
+
+    let index = 0;
+    const textElement = document.getElementById("text");
+    const music = document.getElementById("music");
+
+    function showMessage() {
+        textElement.style.opacity = 0;
+        setTimeout(() => {
+            textElement.textContent = messages[index];
+            textElement.style.opacity = 1;
+            if(index === messages.length-1) setTimeout(()=>music.pause(),800);
+            else index++;
+        }, 1500);
+    }
+
+    showMessage();
+    setInterval(()=>{if(index<messages.length) showMessage();else clearInterval();},4500);
+
+    // سقوط الإيموجيات العادية
+    const emojis = ["💗","💘","💕","💞","🥳"];
+    function createEmoji(){
+        const emoji=document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        emoji.style.left=Math.random()*window.innerWidth+"px";
+        emoji.style.fontSize=25+Math.random()*40+"px";
+        emoji.style.animationDuration=2+Math.random()*3+"s";
+        document.body.appendChild(emoji);
+        setTimeout(()=>emoji.remove(),8000);
+    }
+    setInterval(createEmoji,150);
+
+</script>
+
+</body>
+</html>
